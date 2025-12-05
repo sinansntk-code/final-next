@@ -1,4 +1,5 @@
 "use client";
+export const dynamic = "force-dynamic";
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -23,7 +24,6 @@ export default function SearchPage() {
       const res = await fetch("https://dummyjson.com/products");
       const data = await res.json();
 
-      // ✅ FIX: Use data.products instead of data
       const filtered = data.products.filter((p) =>
         p.title.toLowerCase().includes(query?.toLowerCase())
       );
